@@ -146,6 +146,15 @@ test('runDiff sends each id once per batch, last version wins', async () => {
   assert.equal(patches.at(-1).rnbLastSync, '2026-10-07T06:00:02.100Z')
 })
 
+// The API includes the lines at `since`, so a quiet night only replays the last applied building.
+// The sync date does not move: no PATCH, which on a dataset in error relaunches a full reindex.
+test('runDiff does not patch the dataset when the sync date does not move', async () => {
+  const csv = [header, updateLine('A', '2026-10-06 09:34:24')].join('\n')
+  const { context, patches } = diffContext(() => ({ data: { nbOk: 1, nbErrors: 0 } }), csv)
+  await runDiff(context)
+  assert.deepEqual(patches, [])
+})
+
 // The RNB gateway answered 504 for days on a large diff: the download is retried later, and the
 // lines are applied once it passes.
 test('runDiff retries the diff download after a 504', async () => {

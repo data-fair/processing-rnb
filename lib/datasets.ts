@@ -104,6 +104,8 @@ export const patchExtras = async (
   extras: Record<string, any>,
   log: LogFunctions
 ): Promise<void> => {
+  // data-fair retries the failed step of a dataset in error on any PATCH, a full reindex here
+  if (Object.entries(extras).every(([key, value]) => dataset.extras?.[key] === value)) return
   dataset.extras = { ...dataset.extras, ...extras }
   await dfRetry(() => axios.patch(`api/v1/datasets/${dataset.id}`, { extras: dataset.extras }), log, true)
 }
