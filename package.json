@@ -45,7 +45,7 @@
     "@data-fair/lib-utils": "^1.11.0",
     "@types/node": "^22.15.3",
     "@types/unzipper": "^0.10.10",
-    "axios": "^1.7.9",
+    "axios": "^1.23.0",
     "config": "^4.4.1",
     "eslint": "^9.26.0",
     "husky": "^9.1.7",
